@@ -10,7 +10,6 @@ REST API, JSON, HTTP method, dan Fetch/AJAX pada project Praktikum 10 dan 11 (PH
 | Praktikum | 12 - Integrasi API dan Web Dinamis |
 
 
-
 ---
 
 ## Daftar Isi
@@ -1367,15 +1366,15 @@ CRUD artikel dari Praktikum 10 juga tetap berjalan. Form Tambah Artikel yang lam
 
 ### 10.3 Skenario lain dan cara mengujinya
 
-<!-- TODO: tambahkan foto untuk skenario 6, 7, 8, 9 dan PUT bila sempat -->
-
-Skenario berikut dijalankan lewat langkah ini, dan hasilnya mengikuti alur kode di bagian 6.
+Skenario berikut dijalankan lewat langkah ini, dan hasil yang tertulis mengikuti alur kode di bagian 6. Foto hasilnya bisa ditambahkan di bawah tiap langkah setelah pengujian dilakukan.
 
 - **Skenario 6, method tidak didukung.** Kirim method `OPTIONS` ke `/api/artikel.php` memakai Thunder Client atau Postman. Server membalas 405 dengan header `Allow: GET, POST, PUT, PATCH, DELETE`.
 - **Skenario 7, database tidak tersedia.** Hentikan MySQL di XAMPP, lalu muat ulang `/api/artikel.php`. Statusnya 500 dengan pesan umum "Terjadi kesalahan pada server". Detail error hanya tercatat di log. Setelah itu MySQL dinyalakan kembali.
 - **Skenario 8, fetch gagal jaringan.** Di DevTools tab Network centang **Offline**, lalu muat ulang halaman demo. Daftar menampilkan "Gagal memuat data: Failed to fetch".
 - **Skenario 9, karakter HTML.** Tambahkan artikel berjudul `<b>tebal</b>`. Judul tampil apa adanya sebagai teks, karena `artikel-api.js` memakai `textContent`, bukan `innerHTML`.
+- **Catatan uji 401.** Uji ini harus dilakukan setelah **Logout**. Kalau session login masih aktif, POST justru berhasil (201). Di Network, perhatikan baris `artikel.php` berjenis POST, bukan GET yang memuat ulang daftar.
 - **PUT.** Klik **Ubah**, ganti judul, lalu **Simpan Perubahan**. Di Network muncul request `artikel.php?id=N` dengan method PUT dan status 200.
+- **PATCH.** Tombol Ubah di halaman demo memakai PUT, jadi PATCH diuji terpisah lewat Thunder Client atau Postman: kirim `PATCH /api/artikel.php?id=N` dengan body `{"judul":"Judul baru"}`, header `Content-Type: application/json` dan `X-CSRF-Token`, serta cookie session yang aktif. Hasil yang diharapkan: status 200, judul berubah, dan isi artikel tetap.
 
 ---
 
@@ -1397,11 +1396,8 @@ Saat pertama dibuka, alamat endpoint tidak menghasilkan JSON, melainkan halaman 
 
 Halaman demo menghasilkan 404 walaupun sudah login. Di sidebar belum ada menu Demo API, tanda bahwa `index.php` dan `sidebar.php` masih versi lama. Router memakai whitelist, jadi route `artikel/api-demo` yang belum terdaftar langsung dijawab 404. Solusinya: perbarui `index.php` (tambah route), `sidebar.php`, dan salin `module/artikel/api-demo.php`. Ini mengingatkan bahwa setiap halaman baru harus didaftarkan di whitelist router.
 
-**Kendala 3: uji tanpa login tidak menghasilkan 401.**
-Saat mengulang uji POST tanpa login, di Network sempat hanya terlihat status 200. Penyebab yang paling mungkin ada dua. Pertama, baris 200 itu adalah GET yang memuat ulang daftar, bukan POST. Kedua, session login masih aktif sehingga POST sebenarnya berhasil (201). Solusinya: logout lebih dulu atau memakai jendela Incognito (Ctrl+Shift+N), lalu perhatikan baris POST. Dari sini terlihat bahwa status 401 hanya muncul kalau memang tidak ada session login.
-
-**Kendala 4: tampilan halaman demo belum rapi.**
-Pada beberapa foto awal, tombol **Batal** muncul terus padahal seharusnya tersembunyi saat mode tambah, dan artikel tidak berbingkai. Penyebabnya `assets/style.css` yang dipakai browser belum versi terbaru (file belum ditimpa atau masih tersimpan di cache). Aturan `[hidden] { display: none !important; }` ada di CSS baru, karena kelas `.btn` mengatur `display` sehingga atribut `hidden` saja tidak cukup. Solusinya: menimpa `style.css` dengan versi baru dan menekan **Ctrl+F5**. Foto-foto terakhir (Gambar 5 sampai 7) sudah menampilkan artikel berbingkai dan tombol yang rapi.
+**Kendala 3: tampilan halaman demo belum rapi.**
+Pada beberapa foto awal, tombol **Batal** muncul terus padahal seharusnya tersembunyi saat mode tambah, dan artikel tidak berbingkai. Penyebabnya `assets/style.css` yang dipakai browser belum versi terbaru (file belum ditimpa atau masih tersimpan di cache). Aturan `[hidden] { display: none !important; }` ada di CSS baru, karena kelas `.btn` mengatur `display` sehingga atribut `hidden` saja tidak cukup. Solusinya: menimpa `style.css` dengan versi baru dan menekan **Ctrl+F5**.
 
 **Kendala yang diantisipasi sejak awal.**
 
@@ -1450,7 +1446,7 @@ Browser mengirim cookie otomatis ke server setiap ada request, termasuk request 
 
 Aplikasi Praktikum 10 dan 11 berhasil dikembangkan dengan REST API tanpa membuat aplikasi baru. Endpoint `api/artikel.php` melayani GET, POST, PUT, PATCH, dan DELETE dengan respons JSON dan status HTTP yang sesuai. JavaScript Fetch menampilkan daftar artikel dan mengirim data tanpa memuat ulang halaman, lengkap dengan keadaan loading, kosong, dan error. Hasil pengujian pada Gambar 1 sampai 11 menunjukkan GET menghasilkan 200, POST yang valid menghasilkan 201, input kosong ditolak dengan 400, dan POST tanpa login ditolak dengan 401. Fitur login dan CRUD dari praktikum sebelumnya tetap berjalan.
 
-Dari praktikum ini saya belajar bahwa API untuk JavaScript berbeda dari halaman untuk manusia. Kesalahan harus dijawab dengan status dan JSON, bukan redirect ke halaman HTML. Keamanan juga harus dipikirkan di sisi server: validasi input, pembatasan akses untuk request tulis, token CSRF karena memakai cookie session, dan tidak menampilkan detail error database kepada client. Selain itu, `fetch` tidak otomatis gagal pada status 4xx dan 5xx, jadi `response.ok` harus diperiksa. Dua kendala yang saya temui di awal (404 pada endpoint dan route demo) sama-sama berasal dari file yang belum terpasang atau belum terdaftar di router.
+Dari praktikum ini saya belajar bahwa API untuk JavaScript berbeda dari halaman untuk manusia. Kesalahan harus dijawab dengan status dan JSON, bukan redirect ke halaman HTML. Keamanan juga harus dipikirkan di sisi server: validasi input, pembatasan akses untuk request tulis, token CSRF karena memakai cookie session, dan tidak menampilkan detail error database kepada client. Selain itu, `fetch` tidak otomatis gagal pada status 4xx dan 5xx, jadi `response.ok` harus diperiksa. Kendala yang saya temui (404 pada endpoint dan route demo, serta tampilan CSS lama) sama-sama berasal dari file yang belum terpasang atau belum terdaftar di router.
 
 Pengembangan lanjutan yang masuk akal: membatasi ubah dan hapus hanya untuk pemilik artikel, menambah pagination pada GET, dan membuat dokumentasi endpoint otomatis.
 
