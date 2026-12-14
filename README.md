@@ -9,7 +9,7 @@ REST API, JSON, HTTP method, dan Fetch/AJAX pada project Praktikum 10 dan 11 (PH
 | Mata kuliah | Pemrograman Web |
 | Praktikum | 12 - Integrasi API dan Web Dinamis |
 
-README Praktikum 11 (autentikasi dan manajemen sesi) tetap tersimpan di [README_Praktikum11.md](README_Praktikum11.md).
+
 
 ---
 
@@ -1455,13 +1455,3 @@ Dari praktikum ini saya belajar bahwa API untuk JavaScript berbeda dari halaman 
 Pengembangan lanjutan yang masuk akal: membatasi ubah dan hapus hanya untuk pemilik artikel, menambah pagination pada GET, dan membuat dokumentasi endpoint otomatis.
 
 ---
-
-## 14. Referensi
-
-- Modul Praktikum 10, 11, dan 12 Pemrograman Web.
-- MDN Web Docs, Using the Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-- MDN Web Docs, HTTP request methods: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
-- PHP Manual, `json_encode()`: https://www.php.net/manual/en/function.json-encode.php
-- PHP Manual, `json_decode()`: https://www.php.net/manual/en/function.json-decode.php
-- PHP Manual, MySQLi prepared statements: https://www.php.net/manual/en/mysqli.quickstart.preparedstatements.php
-- Fielding, R. T. (2000). *Architectural Styles and the Design of Network-based Software Architectures*.
