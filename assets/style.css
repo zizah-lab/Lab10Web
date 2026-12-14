@@ -266,3 +266,22 @@ dl.profil dd { margin: 0; font-weight: 600; }
     form > table td { display: block; width: 100% !important; padding: 4px 0; }
     form > table td:first-child { padding-top: 10px; }
 }
+
+/* ---------- demo API (Praktikum 12) ---------- */
+[hidden] { display: none !important; }
+
+.alert.info { background: #eef0ff; color: var(--warna-utama-gelap); }
+.catatan { color: var(--teks-pudar); font-size: .9rem; margin: 0 0 14px; }
+#pesan-api:empty { display: none; }
+
+#daftar-artikel { margin-bottom: 22px; color: var(--teks-pudar); }
+#daftar-artikel article {
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    color: var(--teks);
+}
+#daftar-artikel article h3 { margin: 0 0 6px; font-size: 1.05rem; }
+#daftar-artikel article p { margin: 0 0 12px; white-space: pre-line; word-break: break-word; }
+.aksi-api { display: flex; gap: 8px; }

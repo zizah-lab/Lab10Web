@@ -101,6 +101,11 @@ class Database
         return $stmt->execute();
     }
 
+    public function lastInsertId()
+    {
+        return $this->conn->insert_id;
+    }
+
     public function close()
     {
         $this->conn->close();

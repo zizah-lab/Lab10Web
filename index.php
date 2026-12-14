@@ -14,6 +14,7 @@ $routes = [
     "artikel/index"   => __DIR__ . "/module/artikel/index.php",
     "artikel/tambah"  => __DIR__ . "/module/artikel/tambah.php",
     "artikel/ubah"    => __DIR__ . "/module/artikel/ubah.php",
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
     "auth/register"   => __DIR__ . "/module/auth/register.php",
     "auth/login"      => __DIR__ . "/module/auth/login.php",
     "auth/logout"     => __DIR__ . "/module/auth/logout.php",
